@@ -11,8 +11,7 @@
   (:require [cheshire.core :as json]
             [clj-http.client :as client]
             [clojure.string :refer [blank?]]
-            [daisyproducer2.config :refer [env]]
-            [slingshot.slingshot :refer :all]))
+            [daisyproducer2.config :refer [env]]))
 
 (defn- extract-paginated-result
   "Extract `count` and `id` from a paginated result as returned from the Alfresco REST API"
@@ -78,7 +77,7 @@
   in the form of a map `{:id :name}`"
   [node-id]
   (let [{:keys [url user password]} (env :alfresco)]
-    (try+
+    (try
       (-> (str url "/alfresco/versions/1/nodes/" node-id "/children")
           (client/get
            {:as :json
@@ -92,9 +91,11 @@
           (->>
            (filter (fn [item] (= (get-in item [:entry :content :mimeType]) "image/jpeg")))
            (map (fn [{entry :entry}] (select-keys entry [:id :name])))))
-      (catch [:status 404] ;; return an empty list if there was a 404, i.e. there is no "Bilder" folder
-          [])
-      (catch Object _ (throw+)))))
+      (catch clojure.lang.ExceptionInfo e
+        ;; return an empty list if there was a 404, i.e. there is no "Bilder" folder
+        (if (= 404 (:status (ex-data e)))
+          []
+          (throw e))))))
 
 (defn archived? [isbn]
   (boolean
