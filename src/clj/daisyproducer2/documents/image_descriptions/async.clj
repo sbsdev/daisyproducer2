@@ -36,7 +36,7 @@
 ;; The queued jobs. One worker runs them one after the other, so that the
 ;; LLM gets one request at a time: the server aborts all requests when it
 ;; gets more than it can handle.
-(defstate job-queue
+(defstate job-chan
   ;; NOTE: with 100 queued jobs, queue-job blocks until one is done
   :start (let [queue (async/chan 100)]
            (async/thread
@@ -46,8 +46,8 @@
                  (run-job job)
                  (recur))))
            queue)
-  :stop (when job-queue
-          (async/close! job-queue)))
+  :stop (when job-chan
+          (async/close! job-chan)))
 
 (defn queue-job
   "Queue a job that describes the images of the document with
@@ -59,6 +59,6 @@
         [before after] (swap-vals! jobs #(if (active? %) % (assoc % document-id {:state :queued})))
         queued? (not= before after)]
     (when queued?
-      (async/>!! job-queue {:document-id document-id :book-type book-type
+      (async/>!! job-chan {:document-id document-id :book-type book-type
                             :audience audience :user user}))
     queued?))
