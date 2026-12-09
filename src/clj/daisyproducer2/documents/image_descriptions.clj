@@ -189,15 +189,25 @@
 (defn describe-document
   "Describe all images of the document with `document-id` that still have
   alt=\"Illustration\", using `book-type` (:sachlich or :literarisch) and
-  `audience`. Store the result as a new version created by `user`. Return
-  a map with the number of images (`:total`, `:failed`, `:thin`) and the id
-  of the new `:version`, if one was created. Return a failure if the new
-  version does not validate."
-  [document-id book-type audience user]
+  `audience`. Store the result as a new version created by `user`.
+  Return a map with the number of images (`:total`, `:failed`, `:thin`)
+  and the id of the new `:version`, if one was created. Return a failure
+  if the new version does not validate.
+
+  The images are described one after the other, with one request to the
+  LLM at a time. If given, `:progress` is called with the number of
+  images done and their total, first with 0 and then after each image."
+  [document-id book-type audience user & {:keys [progress] :or {progress (fn [_ _])}}]
   (let [image-dir (fs/path (env :document-root) (str document-id) "images")
         images (extract-images (versions/get-content (versions/get-latest document-id)))
-        described-images (mapv #(get-description % image-dir book-type audience) images)
-        summary {:total (count images)
+        total (count images)
+        done (atom 0)
+        _ (progress 0 total)
+        described-images (mapv #(let [described (get-description % image-dir book-type audience)]
+                                  (progress (swap! done inc) total)
+                                  described)
+                               images)
+        summary {:total total
                  :failed (count (remove :description described-images))
                  :thin (count (filter thin-context? images))}]
     (log/infof "Document %s: %s" document-id summary)
