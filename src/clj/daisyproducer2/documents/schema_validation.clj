@@ -57,12 +57,6 @@
                     (.setSystemId (str url)))]
         input))))
 
-(defn set-message-handler [executable]
-  (let [transformer (.load30 executable)
-        handler (reify java.util.function.Consumer (accept [this msg] (throw (ex-info msg))))]
-    (.setMessageHandler transformer handler)
-    executable))
-
 (defn validation-errors
   "Return a list of validation errors when validating `file` against
   the given Relaxng `schema`. If the file is valid an empty list is
