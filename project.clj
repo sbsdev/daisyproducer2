@@ -134,7 +134,7 @@
                                  [io.github.noahtheduke/splint "1.15.2"]]
                   :plugins      [[com.jakemccrary/lein-test-refresh "0.26.0"]
                                  [jonase/eastwood "1.4.3"]
-                                 [cider/cider-nrepl "0.57.0"]]
+                                 [cider/cider-nrepl "0.64.1"]]
                   
                   
                   :source-paths ["env/dev/clj"  "env/dev/cljs" "test/cljs" ]
