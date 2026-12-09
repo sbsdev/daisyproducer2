@@ -1,0 +1,2 @@
+{:lint-as {daisyproducer2.documents.utils/with-tempfile clojure.core/let
+           daisyproducer2.documents.utils/with-tempdir clojure.core/let}}
