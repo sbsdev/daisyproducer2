@@ -57,8 +57,8 @@
 (s/def ::image-visibility (s/and keyword? #{:show :ignore}))
 (s/def ::asciimath (s/and keyword? #{:asciimath :mathml :both}))
 (s/def ::image-handling (s/and keyword? #{:embed :link :drop}))
-(s/def ::prompt #{"sachlich" "literarisch"})
-(s/def ::audience #{"Kinder bis 6 Jahre" "Kinder 6-9 Jahre" "Kinder und Jugendliche ab 10 Jahren" "Erwachsene"})
+(s/def ::book-type (s/and keyword? #{:fiction :non-fiction}))
+(s/def ::audience (s/and keyword? #{:preschool :child :teen :adult}))
 (s/def ::product-type (s/and int? #(<= 0 % 3)))
 ;; (s/and keyword? #{:braille :large-print :ebook :etext}))
 (s/def ::product-number (s/and string? #(re-matches #"^(PS|GD|EB|ET)\d{4,7}$" %)))
@@ -515,23 +515,17 @@
 
     ["/image-descriptions"
      {:swagger {:tags ["Image Descriptions"]}
-      :get {:summary "Get the state of the image descriptions job of a document: `queued`, `running` with the number of images `done` out of `total`, `done` with the number of `failed` images and the new `version`, or `failed` with an `error`"
-            :parameters {:path {:id int?}}
-            :handler (fn [{{{:keys [id]} :path} :parameters}]
-                       (if-let [job (image-descriptions/job id)]
-                         (ok job)
-                         (not-found)))}
-      :post {:summary "Start a job that describes the images of a document that still have alt=\"Illustration\". The descriptions are stored in a new version. Jobs are queued and run one at a time."
+      :post {:summary "Start a job that describes the images of a document that still have alt=\"Illustration\". The descriptions are stored in a new version. Jobs are queued and run one at a time. The user gets an email when the job is done."
              :middleware [wrap-restricted]
              :swagger {:security [{:apiAuth []}]}
              :parameters {:path {:id int?}
-                          :body {:prompt ::prompt
+                          :body {:book-type ::book-type
                                  :audience ::audience}}
-             :handler (fn [{{{:keys [id]} :path {:keys [prompt audience]} :body} :parameters
-                            {{uid :uid} :user} :identity}]
+             :handler (fn [{{{:keys [id]} :path {:keys [book-type audience]} :body} :parameters
+                            {user :user} :identity}]
                         (cond
                           (nil? (documents/get-document id)) (not-found)
-                          (image-descriptions/queue-job id (keyword prompt) audience uid)
+                          (image-descriptions/queue-job id book-type audience user)
                           (accepted {})
                           :else (conflict {:status-text "This document already has an image descriptions job that is queued or running"})))}}]
 

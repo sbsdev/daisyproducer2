@@ -4,6 +4,7 @@
             [daisyproducer2.documents.state :as state]
             [daisyproducer2.documents.details :as details]
             [daisyproducer2.documents.image :as image]
+            [daisyproducer2.documents.image-descriptions :as image-descriptions]
             [daisyproducer2.documents.product :as product]
             [daisyproducer2.documents.version :as version]
             [daisyproducer2.documents.preview :as preview]
@@ -77,7 +78,10 @@
        [tab-link (str "#/documents/" id) (tr [:details]) :document]
        [tab-link (str "#/documents/" id "/versions") (tr [:versions]) :document-versions (fn [_] (rf/dispatch [::version/fetch-versions id]))]
        [tab-link (str "#/documents/" id "/markup") (tr [:markup]) :document-markup (fn [_] (rf/dispatch [::markup/fetch-latest-version id]))]
-       [tab-link (str "#/documents/" id "/images") (tr [:images]) :document-images (fn [_] (rf/dispatch [::image/fetch-images id]))]
+       [tab-link (str "#/documents/" id "/images") (tr [:images]) #{:document-images
+                                                                    :document-images-upload
+                                                                    :document-image-descriptions}
+        (fn [_] (rf/dispatch [::image/fetch-images id]))]
        [tab-link (str "#/documents/" id "/preview") (tr [:preview]) #{:document-preview :document-preview-braille
                                                                       :document-preview-large-print-library :document-preview-large-print-sale
                                                                       :document-preview-large-print-configurable
@@ -244,3 +248,10 @@
      [summary document]
      [tabs document]
      [image/upload document]]))
+
+(defn image-descriptions []
+  (let [document @(rf/subscribe [::current])]
+    [:section.section>div.container>div.content
+     [summary document]
+     [tabs document]
+     [image-descriptions/image-descriptions document]]))

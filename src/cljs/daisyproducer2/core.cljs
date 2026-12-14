@@ -106,7 +106,9 @@
       ["/images" {:name :document-images :view #'document/images
                   :controllers [{:parameters {:path [:id]}}]}]
       ["/images/upload" {:name :document-images-upload :view #'document/images-upload
-                         :controllers [{:parameters {:path [:id]}}]}]]
+                         :controllers [{:parameters {:path [:id]}}]}]
+      ["/images/descriptions" {:name :document-image-descriptions :view #'document/image-descriptions
+                               :controllers [{:parameters {:path [:id]}}]}]]
      ["/hyphenations" {:name :hyphenations
                        :view #'hyphenations/add-page}]
      ["/hyphenations/edit" {:name :hyphenations-edit

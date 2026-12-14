@@ -41,6 +41,31 @@
                     :new-image "Upload new images"
                     :upload-images "Upload Images"
                     :delete-all-images "Remove all images"
+                    :describe-images "Describe images"
+                    :image-descriptions
+                    {:queued "The image descriptions have been started. You will get an email when they are done."
+                     :pending "This document already has image descriptions that are queued or running. You will get an email when they are done."}
+                    :image-descriptions-mail
+                    {:subject "Image descriptions for \"%1\""
+                     :header "Document: \"%1\" (No. %2)\nBook type: %3\nTarget audience: %4"
+                     :done-all "The image descriptions are done. All %1 images were described and stored in a new version (version %2)."
+                     :done-some "The image descriptions are done. %1 of %2 images were described and stored in a new version (version %3)."
+                     :failed "%1 images could not be described. They still have alt=\"Illustration\". Start the image descriptions again to retry just these images."
+                     :thin "%1 images have little surrounding text. Their descriptions are less reliable, please check them first."
+                     :all-failed "None of the %1 images could be described. No new version was created.\n\nTry again later. If it still fails, contact IT."
+                     :none "No new version was created: the document has no more images with alt=\"Illustration\". Either all images are already described, or the document has no images."
+                     :invalid "The images were described, but the new version is invalid and was not stored:"
+                     :invalid-contact "Please contact IT."
+                     :error "The image descriptions failed. No new version was created.\n\nError: %1\n\nPlease contact IT."
+                     :link "Go to the document: %1"}
+                    :book-type
+                    {:non-fiction "Non-fiction"
+                     :fiction "Fiction"}
+                    :audience
+                    {:preschool "Children up to 6"
+                     :child "Children 6-9"
+                     :teen "Children and teenagers from 10"
+                     :adult "Adults"}
                     :products "Products"
                     ;;
                     :documents "Documents"
@@ -195,6 +220,8 @@
                      :page-numbers "Page numbers"
                      :floating-page-numbers "Floating page numbers"
                      :answer-markup "Answer markup"
+                     :book-type "Book type"
+                     :audience "Target audience"
                      }
                     }
                    :de
@@ -237,6 +264,31 @@
                     :new-image "Neue Bilder hochladen"
                     :upload-images "Bilder hochladen"
                     :delete-all-images "Alle Bilder löschen"
+                    :describe-images "Bilder beschreiben"
+                    :image-descriptions
+                    {:queued "Die Bildbeschreibungen wurden gestartet. Sie erhalten eine E-Mail, wenn sie fertig sind."
+                     :pending "Für dieses Dokument laufen bereits Bildbeschreibungen oder warten auf ihren Start. Sie erhalten eine E-Mail, wenn sie fertig sind."}
+                    :image-descriptions-mail
+                    {:subject "Bildbeschreibungen für \"%1\""
+                     :header "Dokument: \"%1\" (Nr. %2)\nBuchtyp: %3\nZielgruppe: %4"
+                     :done-all "Die Bildbeschreibungen sind fertig. Alle %1 Bilder wurden beschrieben und in einer neuen Version gespeichert (Version %2)."
+                     :done-some "Die Bildbeschreibungen sind fertig. %1 von %2 Bildern wurden beschrieben und in einer neuen Version gespeichert (Version %3)."
+                     :failed "%1 Bilder konnten nicht beschrieben werden. Sie haben weiterhin alt=\"Illustration\". Starten Sie die Bildbeschreibungen nochmals, um nur diese Bilder erneut zu versuchen."
+                     :thin "%1 Bilder haben wenig umgebenden Text. Ihre Beschreibungen sind weniger zuverlässig, bitte prüfen Sie diese zuerst."
+                     :all-failed "Keines der %1 Bilder konnte beschrieben werden. Es wurde keine neue Version erstellt.\n\nVersuchen Sie es später nochmals. Wenn es wieder nicht geht, melden Sie sich bei der IT."
+                     :none "Es wurde keine neue Version erstellt: das Dokument hat keine Bilder mehr mit alt=\"Illustration\". Entweder sind alle Bilder schon beschrieben, oder das Dokument hat keine Bilder."
+                     :invalid "Die Bilder wurden beschrieben, aber die neue Version ist ungültig und wurde nicht gespeichert:"
+                     :invalid-contact "Bitte melden Sie sich bei der IT."
+                     :error "Die Bildbeschreibungen sind fehlgeschlagen. Es wurde keine neue Version erstellt.\n\nFehler: %1\n\nBitte melden Sie sich bei der IT."
+                     :link "Zum Dokument: %1"}
+                    :book-type
+                    {:non-fiction "Sachbuch"
+                     :fiction "Belletristik"}
+                    :audience
+                    {:preschool "Kinder bis 6 Jahre"
+                     :child "Kinder 6-9 Jahre"
+                     :teen "Kinder und Jugendliche ab 10 Jahren"
+                     :adult "Erwachsene"}
                     :products "Produkte"
                     ;;
                     :documents "Dokumente"
@@ -389,7 +441,9 @@
                      :line-numbers "Line numbers"
                      :page-numbers "Page numbers"
                      :floating-page-numbers "Floating page numbers"
-                     :answer-markup "Antwort Markup"}
+                     :answer-markup "Antwort Markup"
+                     :book-type "Buchtyp"
+                     :audience "Zielgruppe"}
                     }
                    })
 

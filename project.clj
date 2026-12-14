@@ -78,6 +78,7 @@
                  [selmer "1.12.61"]
                  [ch.sbs/dtbook-update-metadata "0.12"]
                  [thheller/shadow-cljs "2.25.7" :scope "provided"]
+                 [toyokumo/tarayo "0.3.0"]
                  [trptcolin/versioneer "0.2.0"]]
 
   :min-lein-version "2.0.0"

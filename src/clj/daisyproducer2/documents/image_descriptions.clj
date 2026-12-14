@@ -20,8 +20,8 @@
   (:import (java.util Base64)))
 
 (def global-prompt
-  {:sachlich (slurp (io/resource "prompts/sachlich.md"))
-   :literarisch (slurp (io/resource "prompts/literarisch.md"))})
+  {:non-fiction (slurp (io/resource "prompts/non-fiction.md"))
+   :fiction (slurp (io/resource "prompts/fiction.md"))})
 
 ;; Appended to every prompt. It is not part of the prompts because it is
 ;; about the format of the answer, not about its content.
@@ -71,13 +71,18 @@
     (or (< (count paragraphs) 2)
         (< (reduce + (map count paragraphs)) 300))))
 
+(def target-audience {:preschool "Kinder bis 6 Jahre"
+                      :child "Kinder 6-9 Jahre"
+                      :teen "Kinder und Jugendliche ab 10 Jahren"
+                      :adult "Erwachsene"})
+
 (defn image-context
   "The context of an `image` as it is sent to the LLM."
   [{:keys [title heading caption before after]} audience]
   (->>
    (for [[label value] [["Buchtitel: " title]
                         ["Kapitelüberschrift: " heading]
-                        ["Zielgruppe: " audience]
+                        ["Zielgruppe: " (target-audience audience)]
                         ["Bildunterschrift: " caption]
                         ["Umgebender Text vor dem Bild:\n" (str/join "\n" before)]
                         ["Umgebender Text nach dem Bild:\n" (str/join "\n" after)]
@@ -128,6 +133,8 @@
       str/trim))
 
 (defn get-description
+  "Return `image` with a `:description`, or unchanged if the LLM did not
+  give one. Log why."
   [image image-dir book-type audience]
   (let [{:keys [src]} image]
     (log/infof "%s: type %s, audience %s, thin context %s" src book-type audience (thin-context? image))
@@ -141,8 +148,15 @@
                    src finish-reason model (/ (+ (:prompt_ms timings 0) (:predicted_ms timings 0)) 1000.0)
                    (:prompt_tokens usage) (:completion_tokens usage) (:predicted_per_second timings 0.0)
                    (count reasoning_content) content)
-        (cond-> image
-          (and (= finish-reason "stop") (not (str/blank? description))) (assoc :description description)))
+        (cond
+          (= finish-reason "length")
+          (do (log/warnf "%s: no description, the model ran out of tokens (max-tokens %s) before it answered"
+                         src (:max-tokens (env :image-descriptions)))
+              image)
+          (str/blank? description)
+          (do (log/warnf "%s: no description, the answer was empty (finish reason %s)" src finish-reason)
+              image)
+          :else (assoc image :description description)))
       ;; one failed request (timeout, HTTP 500) must not end the whole
       ;; document: the image just gets no description
       (catch Exception e
@@ -188,26 +202,19 @@
 
 (defn describe-document
   "Describe all images of the document with `document-id` that still have
-  alt=\"Illustration\", using `book-type` (:sachlich or :literarisch) and
+  alt=\"Illustration\", using `book-type` (:non-fiction or :fiction) and
   `audience`. Store the result as a new version created by `user`.
   Return a map with the number of images (`:total`, `:failed`, `:thin`)
   and the id of the new `:version`, if one was created. Return a failure
   if the new version does not validate.
 
   The images are described one after the other, with one request to the
-  LLM at a time. If given, `:progress` is called with the number of
-  images done and their total, first with 0 and then after each image."
-  [document-id book-type audience user & {:keys [progress] :or {progress (fn [_ _])}}]
+  LLM at a time."
+  [document-id book-type audience user]
   (let [image-dir (fs/path (env :document-root) (str document-id) "images")
         images (extract-images (versions/get-content (versions/get-latest document-id)))
-        total (count images)
-        done (atom 0)
-        _ (progress 0 total)
-        described-images (mapv #(let [described (get-description % image-dir book-type audience)]
-                                  (progress (swap! done inc) total)
-                                  described)
-                               images)
-        summary {:total total
+        described-images (mapv #(get-description % image-dir book-type audience) images)
+        summary {:total (count images)
                  :failed (count (remove :description described-images))
                  :thin (count (filter thin-context? images))}]
     (log/infof "Document %s: %s" document-id summary)

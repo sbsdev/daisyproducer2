@@ -149,6 +149,15 @@
      [:span.icon {:aria-hidden true} [:i.mi.mi-upload]]
      [:span (tr [:new-image])]]))
 
+(defn image-describe [document-id]
+  (let [authenticated? @(rf/subscribe [::auth/authenticated?])]
+    [:a.button.is-primary
+     {:href (when authenticated? (str "#/documents/" document-id "/images/descriptions"))
+      :aria-label (tr [:describe-images])
+      :disabled (not authenticated?)}
+     [:span.icon {:aria-hidden true} [:i.mi.mi-auto-awesome]]
+     [:span (tr [:describe-images])]]))
+
 (defn image-filter [document-id]
   [:div.field.is-horizontal
    [:div.field-body
@@ -157,8 +166,10 @@
       [image-search document-id]]
      [:p.control
       [image-upload document-id]]
-     [:div.control
-      [delete-all-images-button document-id]]]]])
+     [:p.control
+      [delete-all-images-button document-id]]
+     [:p.control
+      [image-describe document-id]]]]])
 
 ;; see https://www.dotkam.com/2012/11/23/convert-html5-filelist-to-clojure-vector/
 (defn toArray [js-col]

@@ -303,21 +303,18 @@ POST http://localhost:3000/api/documents/770/image-descriptions
 Authorization: :auth-token
 Content-Type: application/json
 {
-  "prompt": "sachlich",
-  "audience": "Erwachsene"
+  "book-type": "fiction",
+  "audience": "adult"
 }
 
-# Start a job with an invalid prompt (400)
+# Start a job with an invalid book type (400)
 POST http://localhost:3000/api/documents/770/image-descriptions
 Authorization: :auth-token
 Content-Type: application/json
 {
-  "prompt": "lyrisch",
-  "audience": "Erwachsene"
+  "book-type": "something",
+  "audience": "adult"
 }
-
-# Get the state of the job (404 if no job ran since the last restart)
-GET http://localhost:3000/api/documents/770/image-descriptions
 
 ###########
 # Preview #

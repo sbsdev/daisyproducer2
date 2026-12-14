@@ -27,6 +27,29 @@
  :<- [::errors]
  (fn [errors] (seq errors)))
 
+(rf/reg-event-db
+ ::ack-success
+ (fn [db [_ id]]
+   (update db :successes dissoc id)))
+
+(rf/reg-sub
+ ::successes
+ (fn [db _]
+   (-> db :successes)))
+
+(defn set-success [db id message]
+  (assoc-in db [:successes id] message))
+
+(defn success-notification []
+  (when-let [successes @(rf/subscribe [::successes])]
+    [:div.block
+     (for [[k message] successes]
+       ^{:key k}
+       [:div.notification.is-success
+        [:button.delete
+         {:on-click (fn [_] (rf/dispatch [::ack-success k]))}]
+        [:p message]])]))
+
 (defn set-loading [db id]
   (assoc-in db [:loading id] true))
 
