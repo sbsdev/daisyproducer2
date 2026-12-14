@@ -13,7 +13,8 @@
   "Component to diplay the state in a Bulma tag"
   [state]
   (let [klass (klass state)]
-    [:span.tag {:class klass} state]))
+    ;; fall back to the state itself if it has no translation
+    [:span.tag {:class klass} (tr [(keyword state) state])]))
 
 (rf/reg-sub
  ::current-state

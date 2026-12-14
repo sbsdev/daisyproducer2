@@ -62,9 +62,8 @@
         [:button.delete
          {:on-click (fn [e] (rf/dispatch [::ack-error k]))}]
         [:p [:strong (:message v)]]
-        (if (seq (:errors v))
+        (when (seq (:errors v))
           [:ul
            (for [e (:errors v)]
              ^{:key e}
-             [:li (str e)])]
-          [:p (str v)])])]))
+             [:li (str e)])])])]))
