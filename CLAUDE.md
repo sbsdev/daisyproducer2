@@ -91,24 +91,24 @@ Applied migrations are recorded in the `schema_migrations` table. Separate state
 
 ### Key External Integrations
 
-| System | Purpose |
-|--------|---------|
-| Alfresco | Source document repository |
+| System           | Purpose                                    |
+|------------------|--------------------------------------------|
+| Alfresco         | Source document repository                 |
 | Daisy Pipeline 2 | DTBook → Daisy/EPUB/Large Print generation |
-| liblouis-java | Braille translation |
-| jhyphen | Hyphenation |
-| IPA/LDAP | Authentication |
-| Abacus ERP | Document metadata import |
+| liblouis-java    | Braille translation                        |
+| jhyphen          | Hyphenation                                |
+| IPA/LDAP         | Authentication                             |
+| Abacus ERP       | Document metadata import                   |
 
 ## Braille Grade Terminology
 
 German braille has three grades with the following official names:
 
-| API `contraction` value | German name | Description |
-|-------------------------|-------------|-------------|
-| `0` | Basisschrift | No contractions |
-| `1` | Vollschrift | Partial contractions (Grade 1) |
-| `2` | Kurzschrift | Full contractions (Grade 2) |
+| API `contraction` value | German name  | Description                    |
+|-------------------------|--------------|--------------------------------|
+| `0`                     | Basisschrift | No contractions                |
+| `1`                     | Vollschrift  | Partial contractions (Grade 1) |
+| `2`                     | Kurzschrift  | Full contractions (Grade 2)    |
 
 The API uses numeric values `0`/`1`/`2` rather than the German names. The generated files use `.bv` (contraction 0 or 1) and `.bk` (contraction 2) extensions. Internally, liblouis uses `sbs-de-g0-core.mod`, `sbs-de-g1-core.mod`, and `sbs-de-g2-core.mod` respectively.
 
