@@ -4,7 +4,7 @@
     [re-frame.core :as rf]
     [daisyproducer2.documents.document :as document]
     [daisyproducer2.documents.state :as state]
-    [daisyproducer2.words.notifications :as notifications]
+    [daisyproducer2.notifications :as notifications]
     [daisyproducer2.i18n :refer [tr]]))
 
 (rf/reg-event-fx

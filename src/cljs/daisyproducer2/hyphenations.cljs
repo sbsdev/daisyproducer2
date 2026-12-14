@@ -6,7 +6,7 @@
    [daisyproducer2.i18n :refer [tr]]
    [daisyproducer2.pagination :as pagination]
    [daisyproducer2.validation :as validation]
-   [daisyproducer2.words.notifications :as notifications]
+   [daisyproducer2.notifications :as notifications]
    [clojure.string :as str]))
 
 (defn- get-search [db] (get-in db [:search :hyphenation]))

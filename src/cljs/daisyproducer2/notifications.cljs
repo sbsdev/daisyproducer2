@@ -1,4 +1,4 @@
-(ns daisyproducer2.words.notifications
+(ns daisyproducer2.notifications
   (:require [re-frame.core :as rf]
             [daisyproducer2.i18n :refer [tr]]))
 

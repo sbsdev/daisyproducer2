@@ -7,7 +7,7 @@
             [daisyproducer2.validation :as validation]
             [daisyproducer2.words :as words]
             [daisyproducer2.words.input-fields :as fields]
-            [daisyproducer2.words.notifications :as notifications]
+            [daisyproducer2.notifications :as notifications]
             [re-frame.core :as rf]))
 
 (rf/reg-event-fx

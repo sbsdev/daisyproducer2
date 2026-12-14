@@ -14,7 +14,7 @@
             [daisyproducer2.words.grade :as grade]
             [daisyproducer2.words.local :as local]
             [daisyproducer2.words.unknown :as unknown]
-            [daisyproducer2.words.notifications :as notifications]
+            [daisyproducer2.notifications :as notifications]
             [re-frame.core :as rf]))
 
 (rf/reg-sub

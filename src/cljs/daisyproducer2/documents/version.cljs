@@ -6,7 +6,7 @@
             [daisyproducer2.auth :as auth]
             [daisyproducer2.i18n :refer [tr]]
             [daisyproducer2.ajax :refer [as-transit]]
-            [daisyproducer2.words.notifications :as notifications]
+            [daisyproducer2.notifications :as notifications]
             [re-frame.core :as rf]))
 
 (defn- get-search [db document-id] (get-in db [:search :versions document-id]))

@@ -3,7 +3,7 @@
    [daisyproducer2.ajax :refer [as-transit]]
    [daisyproducer2.auth :as auth]
    [daisyproducer2.i18n :refer [tr]]
-   [daisyproducer2.words.notifications :as notifications]
+   [daisyproducer2.notifications :as notifications]
    [re-frame.core :as rf]))
 
 ;; define a bulma tag class for each state, see https://bulma.io/documentation/elements/tag/

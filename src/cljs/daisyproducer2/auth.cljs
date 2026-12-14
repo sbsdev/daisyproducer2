@@ -2,7 +2,7 @@
   (:require [ajax.core :as ajax]
             [clojure.set :as set]
             [daisyproducer2.events]
-            [daisyproducer2.words.notifications :as notifications]
+            [daisyproducer2.notifications :as notifications]
             [daisyproducer2.i18n :refer [tr]]
             [re-frame.core :as rf]
             [reagent.core :as r]))

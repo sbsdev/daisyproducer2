@@ -9,7 +9,7 @@
             [daisyproducer2.words :as words]
             [daisyproducer2.words.grade :as grade]
             [daisyproducer2.words.input-fields :as fields]
-            [daisyproducer2.words.notifications :as notifications]
+            [daisyproducer2.notifications :as notifications]
             [daisyproducer2.words.totals :as totals]
             [re-frame.core :as rf]))
 

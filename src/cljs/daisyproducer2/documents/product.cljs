@@ -1,7 +1,7 @@
 (ns daisyproducer2.documents.product
   (:require [daisyproducer2.i18n :refer [tr]]
             [daisyproducer2.ajax :refer [as-transit]]
-            [daisyproducer2.words.notifications :as notifications]
+            [daisyproducer2.notifications :as notifications]
             [re-frame.core :as rf]))
 
 (rf/reg-event-fx

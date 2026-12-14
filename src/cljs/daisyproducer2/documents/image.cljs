@@ -4,7 +4,7 @@
             [daisyproducer2.auth :as auth]
             [daisyproducer2.i18n :refer [tr]]
             [daisyproducer2.ajax :refer [as-transit]]
-            [daisyproducer2.words.notifications :as notifications]
+            [daisyproducer2.notifications :as notifications]
             [daisyproducer2.progress :as progress]
             [re-frame.core :as rf]))
 
