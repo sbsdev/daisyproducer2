@@ -43,7 +43,8 @@
                     :delete-all-images "Remove all images"
                     :describe-images "Describe images"
                     :image-descriptions
-                    {:queued "The image descriptions have been started. You will get an email when they are done."
+                    {:tab "Image descriptions"
+                     :queued "The image descriptions have been started. You will get an email when they are done."
                      :pending "This document already has image descriptions that are queued or running. You will get an email when they are done."
                      :character-descriptions-placeholder "Optional. How the people in the book look, e.g. \"Lisa: girl with long brown hair and cat ears\""}
                     :image-descriptions-mail
@@ -268,7 +269,8 @@
                     :delete-all-images "Alle Bilder löschen"
                     :describe-images "Bilder beschreiben"
                     :image-descriptions
-                    {:queued "Die Bildbeschreibungen wurden gestartet. Sie erhalten eine E-Mail, wenn sie fertig sind."
+                    {:tab "Bildbeschreibungen"
+                     :queued "Die Bildbeschreibungen wurden gestartet. Sie erhalten eine E-Mail, wenn sie fertig sind."
                      :pending "Für dieses Dokument laufen bereits Bildbeschreibungen oder warten auf ihren Start. Sie erhalten eine E-Mail, wenn sie fertig sind."
                      :character-descriptions-placeholder "Optional. Wie die Personen im Buch aussehen, z.B. \"Lisa: Mädchen mit langen braunen Haaren und Katzenohren\""}
                     :image-descriptions-mail

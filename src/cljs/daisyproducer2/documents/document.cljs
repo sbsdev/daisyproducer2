@@ -79,9 +79,9 @@
        [tab-link (str "#/documents/" id "/versions") (tr [:versions]) :document-versions (fn [_] (rf/dispatch [::version/fetch-versions id]))]
        [tab-link (str "#/documents/" id "/markup") (tr [:markup]) :document-markup (fn [_] (rf/dispatch [::markup/fetch-latest-version id]))]
        [tab-link (str "#/documents/" id "/images") (tr [:images]) #{:document-images
-                                                                    :document-images-upload
-                                                                    :document-image-descriptions}
+                                                                    :document-images-upload}
         (fn [_] (rf/dispatch [::image/fetch-images id]))]
+       [tab-link (str "#/documents/" id "/image-descriptions") (tr [:image-descriptions/tab]) :document-image-descriptions]
        [tab-link (str "#/documents/" id "/preview") (tr [:preview]) #{:document-preview :document-preview-braille
                                                                       :document-preview-large-print-library :document-preview-large-print-sale
                                                                       :document-preview-large-print-configurable
