@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Describe the images of a document with a local LLM, from the new tab
+  "Bildbeschreibungen". The descriptions end up in a new version and
+  the user gets a mail when they are done. Requires `:base-url`,
+  `:mail-host`, `:mail-sender`, `:mail-prefix` and
+  `:image-descriptions` in the config
+
 ### Changed
 - Keep the hyphenations in the daisyproducer2 database instead of
   accessing the database of the retired hyphen-keeper through a view.
