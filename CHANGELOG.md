@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.42] - 2026-12-15
+
 ### Added
 - Describe the images of a document with a local LLM, from the new tab
   "Bildbeschreibungen". The descriptions end up in a new version and
@@ -100,7 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Prevent updates to `production-series` and `production-series-number` if the ABACUS import is not for a PS product
 
-[Unreleased]: https://github.com/sbsdev/daisyproducer2/compare/0.9.41...HEAD
+[Unreleased]: https://github.com/sbsdev/daisyproducer2/compare/0.9.42...HEAD
+[0.9.42]: https://github.com/sbsdev/daisyproducer2/compare/0.9.41...0.9.42
 [0.9.41]: https://github.com/sbsdev/daisyproducer2/compare/0.9.40...0.9.41
 [0.9.40]: https://github.com/sbsdev/daisyproducer2/compare/0.9.39...0.9.40
 [0.9.39]: https://github.com/sbsdev/daisyproducer2/compare/0.9.38...0.9.39
