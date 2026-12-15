@@ -520,12 +520,13 @@
              :swagger {:security [{:apiAuth []}]}
              :parameters {:path {:id int?}
                           :body {:book-type ::book-type
-                                 :audience ::audience}}
-             :handler (fn [{{{:keys [id]} :path {:keys [book-type audience]} :body} :parameters
+                                 :audience ::audience
+                                 (spec/opt :character-descriptions) string?}}
+             :handler (fn [{{{:keys [id]} :path options :body} :parameters
                             {user :user} :identity}]
                         (cond
                           (nil? (documents/get-document id)) (not-found)
-                          (image-descriptions/queue-job id book-type audience user)
+                          (image-descriptions/queue-job id options user)
                           (accepted {})
                           :else (conflict {:status-text "This document already has an image descriptions job that is queued or running"})))}}]
 

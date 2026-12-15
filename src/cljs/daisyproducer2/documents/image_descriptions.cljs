@@ -63,6 +63,25 @@
            {:value (ffirst option)}
            (first (vals option))])]]]]]])
 
+(defn textarea
+  [{:keys [values handle-change handle-blur disabled?]}
+   {:keys [label name placeholder class]}]
+  [:div.field.is-horizontal
+   {:class class}
+   [:div.field-label
+    [:label.label {:for name} label]]
+   [:div.field-body
+    [:div.field
+     [:div.control
+      [:textarea.textarea
+       {:id name
+        :name name
+        :value (values name "")
+        :placeholder placeholder
+        :on-change handle-change
+        :on-blur handle-blur
+        :disabled (disabled? name)}]]]]])
+
 (defn submit-button
   [{:keys [disabled?]}
    {:keys [label name class loading?]}]
@@ -100,6 +119,8 @@
                                      {:child (tr [:audience/child])}
                                      {:teen (tr [:audience/teen])}
                                      {:adult (tr [:audience/adult])}]})
+          (textarea props {:name :character-descriptions :label (tr [:forms/character-descriptions])
+                           :placeholder (tr [:image-descriptions/character-descriptions-placeholder])})
           (submit-button props {:name :submit :label (tr [:describe-images]) :loading? loading?})]))]))
 
 (defn image-descriptions [{:keys [id]}]

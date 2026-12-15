@@ -78,12 +78,13 @@
 
 (defn image-context
   "The context of an `image` as it is sent to the LLM."
-  [{:keys [title heading caption before after]} audience]
+  [{:keys [title heading caption before after]} {:keys [audience character-descriptions]}]
   (->>
    (for [[label value] [["Buchtitel: " title]
                         ["Kapitelüberschrift: " heading]
                         ["Zielgruppe: " (target-audience audience)]
                         ["Bildunterschrift: " caption]
+                        ["Personenbeschreibungen:\n" character-descriptions]
                         ["Umgebender Text vor dem Bild:\n" (str/join "\n" before)]
                         ["Umgebender Text nach dem Bild:\n" (str/join "\n" after)]
                         ["Umgebender Text: " (when (and (empty? before) (empty? after)) "kein umgebender Text")]]
@@ -103,9 +104,9 @@
          (.encodeToString (Base64/getEncoder) (fs/read-all-bytes file)))))
 
 (defn- prompt
-  [image book-type audience]
+  [image {:keys [book-type] :as options}]
   (format "%s\n\nKontext: %s\n\n%s"
-          (global-prompt book-type) (image-context image audience) global-closing))
+          (global-prompt book-type) (image-context image options) global-closing))
 
 (defn- query
   "Send `prompt` and the image `file` to the LLM and return the HTTP
@@ -135,11 +136,11 @@
 (defn get-description
   "Return `image` with a `:description`, or unchanged if the LLM did not
   give one. Log why."
-  [image image-dir book-type audience]
+  [image image-dir {:keys [book-type audience] :as options}]
   (let [{:keys [src]} image]
     (log/infof "%s: type %s, audience %s, thin context %s" src book-type audience (thin-context? image))
     (try
-      (let [response (query (prompt image book-type audience) (fs/file image-dir src))
+      (let [response (query (prompt image options) (fs/file image-dir src))
             {{:keys [choices usage model timings]} :body} response
             {{:keys [content reasoning_content]} :message finish-reason :finish_reason} (first choices)
             description (clean-description (or content ""))]
@@ -202,18 +203,20 @@
 
 (defn describe-document
   "Describe all images of the document with `document-id` that still have
-  alt=\"Illustration\", using `book-type` (:non-fiction or :fiction) and
-  `audience`. Store the result as a new version created by `user`.
+  alt=\"Illustration\". The `options` are the `:book-type` (:non-fiction
+  or :fiction), the `:audience` and, optionally, the
+  `:character-descriptions`, a text that describes the people in the
+  book. Store the result as a new version created by `user`.
   Return a map with the number of images (`:total`, `:failed`, `:thin`)
   and the id of the new `:version`, if one was created. Return a failure
   if the new version does not validate.
 
   The images are described one after the other, with one request to the
   LLM at a time."
-  [document-id book-type audience user]
+  [document-id options user]
   (let [image-dir (fs/path (env :document-root) (str document-id) "images")
         images (extract-images (versions/get-content (versions/get-latest document-id)))
-        described-images (mapv #(get-description % image-dir book-type audience) images)
+        described-images (mapv #(get-description % image-dir options) images)
         summary {:total (count images)
                  :failed (count (remove :description described-images))
                  :thin (count (filter thin-context? images))}]

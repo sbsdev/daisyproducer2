@@ -45,9 +45,11 @@
              (result-text result)
              (tr [:image-descriptions-mail/link] [(str (env :base-url) "/#/documents/" document-id)])]))
 
-(defn- run-job [{:keys [document-id book-type audience user] :as job}]
+(defn- run-job [{:keys [document-id user] :as job}]
   (let [result (try
-                 (describe/describe-document document-id book-type audience (:uid user))
+                 (describe/describe-document document-id
+                                            (select-keys job [:book-type :audience :character-descriptions])
+                                            (:uid user))
                  (catch Exception e
                    (log/errorf e "Image descriptions for document %s failed" document-id)
                    (f/fail (str e))))]
@@ -79,14 +81,14 @@
 
 (defn queue-job
   "Queue a job that describes the images of the document with
-  `document-id`, see [[daisyproducer2.documents.image-descriptions/describe-document]].
+  `document-id` with the given `options`, see
+  [[daisyproducer2.documents.image-descriptions/describe-document]].
   When it is done, `user` gets an email. Return true if the job was
   queued, false if the document already has a job that is queued or
   running."
-  [document-id book-type audience user]
+  [document-id options user]
   (let [[before _] (swap-vals! pending conj document-id)
         queued? (not (contains? before document-id))]
     (when queued?
-      (async/>!! job-chan {:document-id document-id :book-type book-type
-                            :audience audience :user user}))
+      (async/>!! job-chan (assoc options :document-id document-id :user user)))
     queued?))

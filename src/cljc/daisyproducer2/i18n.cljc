@@ -44,7 +44,8 @@
                     :describe-images "Describe images"
                     :image-descriptions
                     {:queued "The image descriptions have been started. You will get an email when they are done."
-                     :pending "This document already has image descriptions that are queued or running. You will get an email when they are done."}
+                     :pending "This document already has image descriptions that are queued or running. You will get an email when they are done."
+                     :character-descriptions-placeholder "Optional. How the people in the book look, e.g. \"Lisa: girl with long brown hair and cat ears\""}
                     :image-descriptions-mail
                     {:subject "Image descriptions for \"%1\""
                      :header "Document: \"%1\" (No. %2)\nBook type: %3\nTarget audience: %4"
@@ -222,6 +223,7 @@
                      :answer-markup "Answer markup"
                      :book-type "Book type"
                      :audience "Target audience"
+                     :character-descriptions "Character descriptions"
                      }
                     }
                    :de
@@ -267,7 +269,8 @@
                     :describe-images "Bilder beschreiben"
                     :image-descriptions
                     {:queued "Die Bildbeschreibungen wurden gestartet. Sie erhalten eine E-Mail, wenn sie fertig sind."
-                     :pending "Für dieses Dokument laufen bereits Bildbeschreibungen oder warten auf ihren Start. Sie erhalten eine E-Mail, wenn sie fertig sind."}
+                     :pending "Für dieses Dokument laufen bereits Bildbeschreibungen oder warten auf ihren Start. Sie erhalten eine E-Mail, wenn sie fertig sind."
+                     :character-descriptions-placeholder "Optional. Wie die Personen im Buch aussehen, z.B. \"Lisa: Mädchen mit langen braunen Haaren und Katzenohren\""}
                     :image-descriptions-mail
                     {:subject "Bildbeschreibungen für \"%1\""
                      :header "Dokument: \"%1\" (Nr. %2)\nBuchtyp: %3\nZielgruppe: %4"
@@ -443,7 +446,8 @@
                      :floating-page-numbers "Floating page numbers"
                      :answer-markup "Antwort Markup"
                      :book-type "Buchtyp"
-                     :audience "Zielgruppe"}
+                     :audience "Zielgruppe"
+                     :character-descriptions "Personenbeschreibungen"}
                     }
                    })
 

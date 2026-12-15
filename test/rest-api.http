@@ -304,7 +304,8 @@ Authorization: :auth-token
 Content-Type: application/json
 {
   "book-type": "fiction",
-  "audience": "adult"
+  "audience": "adult",
+  "character-descriptions": "Lisa: Mädchen mit langen braunen Haaren\nMax: Junge mit Kappe"
 }
 
 # Start a job with an invalid book type (400)
