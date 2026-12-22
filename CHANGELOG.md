@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the target audience and whether there were character descriptions
 - Address the users with "du" and call the book types "Literarisch" and
   "Sachlich"
+- Tell the model how to use the character descriptions, so that it names
+  the people it recognizes in an image
 
 ### Removed
 - The mail about the image descriptions no longer mentions images with

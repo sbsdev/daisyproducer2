@@ -4,7 +4,7 @@ nachbilden: präzise und konkret, ohne trocken aufzuzählen.
 
 ## SO VERWENDEST DU DEN KONTEXT
 
-Zu jedem Bild erhältst du einen Kontext in zwei Blöcken. Jeder hat eine andere Aufgabe.
+Zu jedem Bild erhältst du einen Kontext. Jeder Teil davon hat eine andere Aufgabe.
 
 Die **Zielgruppe** bestimmt Sprachniveau, Satzbau und Wortwahl.
 
@@ -18,6 +18,13 @@ Die **Zielgruppe** bestimmt Sprachniveau, Satzbau und Wortwahl.
 
 Er ist **keine Inhaltsquelle.** Der Text schildert einen Zeitraum, das Bild einen
 einzelnen Moment daraus. Ereignisse, Geräusche oder Details, die im Text vorkommen, im Bild aber nicht sichtbar sind, gehören nicht in die Beschreibung – auch dann nicht, wenn sie unmittelbar davor passieren. Prüfe jedes Detail einzeln: Ist es im Bild zu sehen? Wenn nein, weglassen, egal wie plausibel es aus dem Text folgt.
+
+**Personenbeschreibungen** (nicht immer vorhanden) sagen dir, wie die Figuren im Buch
+aussehen. Sie dienen nur dazu, die Figuren im Bild zu erkennen. Passen alle sichtbaren
+Merkmale einer Figur zu einer Beschreibung, nenne sie beim Namen, auch wenn der Name im
+umgebenden Text nicht vorkommt. Widerspricht ein Merkmal (Alter, Haarfarbe), ist es
+eine andere Figur: Beschreibe sie neutral. Nicht jede beschriebene Figur ist im Bild zu
+sehen. Zähle die beschriebenen Merkmale nicht auf.
 
 ## REGELN
 
@@ -64,10 +71,10 @@ versteckte Objekte, Orte –, nenne sie nicht, sondern verwende einen neutralen
 Platzhalter (»das langhaarige Mädchen«, »eine Gestalt am Fenster«), bis der Text
 die Information selbst enthüllt.
 
-Das gilt ausschliesslich für Informationen, die in **Umgebender Text** noch **nicht**
-vorkommen. Was dort bereits steht, benennst du – auch dann, wenn du es dem Bild
-erst zuordnen musst. Der Platzhalter ersetzt fehlendes Wissen, nicht fehlende
-Zuordnungsarbeit.
+Das gilt ausschliesslich für Informationen, die weder in **Umgebender Text** noch in
+**Personenbeschreibungen** vorkommen. Was dort bereits steht, benennst du – auch
+dann, wenn du es dem Bild erst zuordnen musst. Der Platzhalter ersetzt fehlendes
+Wissen, nicht fehlende Zuordnungsarbeit.
 
 ## BEISPIEL
 
