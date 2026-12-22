@@ -50,6 +50,12 @@
 (deftest test-clean-description
   (is (= "Lina kniet vor dem Schrank." (clean-description " Lina **kniet**\nvor dem  Schrank. "))))
 
+(deftest test-version-comment
+  (is (= "Bildbeschreibungen (literarisch, Kinder 6-9 Jahre, Personenbeschreibungen: ja)"
+         (version-comment {:book-type :fiction :audience :child :character-descriptions "Lisa: Mädchen"})))
+  (is (= "Bildbeschreibungen (sachlich, Erwachsene, Personenbeschreibungen: nein)"
+         (version-comment {:book-type :non-fiction :audience :adult :character-descriptions ""}))))
+
 (deftest test-insert-descriptions
   (let [alt "Ein Bild mit \"Anführungszeichen\" & mehr"
         escaped "Ein Bild mit &quot;Anführungszeichen&quot; &amp; mehr"

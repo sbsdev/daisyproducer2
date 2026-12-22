@@ -53,7 +53,6 @@
                      :done-all "The image descriptions are done. All %1 images were described and stored in a new version (version %2)."
                      :done-some "The image descriptions are done. %1 of %2 images were described and stored in a new version (version %3)."
                      :failed "%1 images could not be described. They still have alt=\"Illustration\". Start the image descriptions again to retry just these images."
-                     :thin "%1 images have little surrounding text. Their descriptions are less reliable, please check them first."
                      :all-failed "None of the %1 images could be described. No new version was created.\n\nTry again later. If it still fails, contact IT."
                      :none "No new version was created: the document has no more images with alt=\"Illustration\". Either all images are already described, or the document has no images."
                      :invalid "The images were described, but the new version is invalid and was not stored:"
@@ -270,25 +269,24 @@
                     :describe-images "Bilder beschreiben"
                     :image-descriptions
                     {:tab "Bildbeschreibungen"
-                     :queued "Die Bildbeschreibungen wurden gestartet. Sie erhalten eine E-Mail, wenn sie fertig sind."
-                     :pending "Für dieses Dokument laufen bereits Bildbeschreibungen oder warten auf ihren Start. Sie erhalten eine E-Mail, wenn sie fertig sind."
+                     :queued "Die Bildbeschreibungen wurden gestartet. Du erhältst eine E-Mail, wenn sie fertig sind."
+                     :pending "Für dieses Dokument laufen bereits Bildbeschreibungen oder warten auf ihren Start. Du erhältst eine E-Mail, wenn sie fertig sind."
                      :character-descriptions-placeholder "Optional. Wie die Personen im Buch aussehen, z.B. \"Lisa: Mädchen mit langen braunen Haaren und Katzenohren\""}
                     :image-descriptions-mail
                     {:subject "Bildbeschreibungen für \"%1\""
                      :header "Dokument: \"%1\" (Nr. %2)\nBuchtyp: %3\nZielgruppe: %4"
                      :done-all "Die Bildbeschreibungen sind fertig. Alle %1 Bilder wurden beschrieben und in einer neuen Version gespeichert (Version %2)."
                      :done-some "Die Bildbeschreibungen sind fertig. %1 von %2 Bildern wurden beschrieben und in einer neuen Version gespeichert (Version %3)."
-                     :failed "%1 Bilder konnten nicht beschrieben werden. Sie haben weiterhin alt=\"Illustration\". Starten Sie die Bildbeschreibungen nochmals, um nur diese Bilder erneut zu versuchen."
-                     :thin "%1 Bilder haben wenig umgebenden Text. Ihre Beschreibungen sind weniger zuverlässig, bitte prüfen Sie diese zuerst."
-                     :all-failed "Keines der %1 Bilder konnte beschrieben werden. Es wurde keine neue Version erstellt.\n\nVersuchen Sie es später nochmals. Wenn es wieder nicht geht, melden Sie sich bei der IT."
+                     :failed "%1 Bilder konnten nicht beschrieben werden. Sie haben weiterhin alt=\"Illustration\". Starte die Bildbeschreibungen nochmals, um nur diese Bilder erneut zu versuchen."
+                     :all-failed "Keines der %1 Bilder konnte beschrieben werden. Es wurde keine neue Version erstellt.\n\nVersuche es später nochmals. Wenn es wieder nicht geht, melde dich bei der IT."
                      :none "Es wurde keine neue Version erstellt: das Dokument hat keine Bilder mehr mit alt=\"Illustration\". Entweder sind alle Bilder schon beschrieben, oder das Dokument hat keine Bilder."
                      :invalid "Die Bilder wurden beschrieben, aber die neue Version ist ungültig und wurde nicht gespeichert:"
-                     :invalid-contact "Bitte melden Sie sich bei der IT."
-                     :error "Die Bildbeschreibungen sind fehlgeschlagen. Es wurde keine neue Version erstellt.\n\nFehler: %1\n\nBitte melden Sie sich bei der IT."
+                     :invalid-contact "Bitte melde dich bei der IT."
+                     :error "Die Bildbeschreibungen sind fehlgeschlagen. Es wurde keine neue Version erstellt.\n\nFehler: %1\n\nBitte melde dich bei der IT."
                      :link "Zum Dokument: %1"}
                     :book-type
-                    {:non-fiction "Sachbuch"
-                     :fiction "Belletristik"}
+                    {:non-fiction "Sachlich"
+                     :fiction "Literarisch"}
                     :audience
                     {:preschool "Kinder bis 6 Jahre"
                      :child "Kinder 6-9 Jahre"
@@ -352,7 +350,7 @@
                     :suggested-hyphenation "Vorgeschlagene Trennung"
                     :corrected-hyphenation "Korrigierte Trennung"
                     :lookup-hyphenation "Nachschlagen"
-                    :already-defined-hyphenation "Die Trennung ist schon definiert. Bitte benutzen Sie 'Editieren' um sie zu ändern"
+                    :already-defined-hyphenation "Die Trennung ist schon definiert. Bitte benutze 'Editieren', um sie zu ändern"
                     :same-as-suggested-hyphenation "Die Trennung ist gleich wie der Trenn-Vorschlag"
                     ;;
                     :braille "Braille"

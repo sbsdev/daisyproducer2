@@ -13,6 +13,7 @@
             [daisyproducer2.config :refer [env]]
             [daisyproducer2.documents.utils :refer [with-tempfile]]
             [daisyproducer2.documents.versions :as versions]
+            [daisyproducer2.i18n :refer [tr]]
             [daisyproducer2.metrics :as metrics]
             [failjure.core :as f]
             [iapetos.collector.fn :as prometheus]
@@ -30,7 +31,14 @@
        "Text ohne Markdown, ohne Überschrift oder Einleitung wie »Alternativtext:« "
        "und ohne Anführungszeichen um den ganzen Text."))
 
-(def ^:private version-comment "Version created with AI-generated image descriptions")
+(defn version-comment
+  "The comment of the new version. It contains the `options`, so that the
+  users can see later what they chose."
+  [{:keys [book-type audience character-descriptions]}]
+  (format "Bildbeschreibungen (%s, %s, Personenbeschreibungen: %s)"
+          (str/lower-case (tr [(keyword "book-type" (name book-type))]))
+          (tr [(keyword "audience" (name audience))])
+          (if (str/blank? character-descriptions) "nein" "ja")))
 
 ;;; Context
 
@@ -62,14 +70,6 @@
           :let [[before after] (cap-context (xml-> image :before :p text)
                                             (xml-> image :after :p text))]]
       (assoc (:attrs (zip/node image)) :before before :after after))))
-
-(defn thin-context?
-  "True if an image has fewer than 2 paragraphs or less than 300
-  characters of surrounding text."
-  [{:keys [before after]}]
-  (let [paragraphs (concat before after)]
-    (or (< (count paragraphs) 2)
-        (< (reduce + (map count paragraphs)) 300))))
 
 (def target-audience {:preschool "Kinder bis 6 Jahre"
                       :child "Kinder 6-9 Jahre"
@@ -138,7 +138,7 @@
   give one. Log why."
   [image image-dir {:keys [book-type audience] :as options}]
   (let [{:keys [src]} image]
-    (log/infof "%s: type %s, audience %s, thin context %s" src book-type audience (thin-context? image))
+    (log/infof "%s: type %s, audience %s" src book-type audience)
     (try
       (let [response (query (prompt image options) (fs/file image-dir src))
             {{:keys [choices usage model timings]} :body} response
@@ -207,8 +207,8 @@
   or :fiction), the `:audience` and, optionally, the
   `:character-descriptions`, a text that describes the people in the
   book. Store the result as a new version created by `user`.
-  Return a map with the number of images (`:total`, `:failed`, `:thin`)
-  and the id of the new `:version`, if one was created. Return a failure
+  Return a map with the number of images (`:total`, `:failed`) and
+  the id of the new `:version`, if one was created. Return a failure
   if the new version does not validate.
 
   The images are described one after the other, with one request to the
@@ -218,8 +218,7 @@
         images (extract-images (versions/get-content (versions/get-latest document-id)))
         described-images (mapv #(get-description % image-dir options) images)
         summary {:total (count images)
-                 :failed (count (remove :description described-images))
-                 :thin (count (filter thin-context? images))}]
+                 :failed (count (remove :description described-images))}]
     (log/infof "Document %s: %s" document-id summary)
     (if (not-any? :description described-images)
       summary
@@ -233,7 +232,7 @@
              slurp
              (insert-descriptions described-images)
              (spit (fs/file tempfile)))
-        (let [version (versions/insert-version document-id (fs/file tempfile) version-comment user)]
+        (let [version (versions/insert-version document-id (fs/file tempfile) (version-comment options) user)]
           (if (f/failed? version)
             version
             (assoc summary :version version)))))))

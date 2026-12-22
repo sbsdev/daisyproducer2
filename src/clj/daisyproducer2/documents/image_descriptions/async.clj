@@ -20,7 +20,7 @@
 
 (defn- result-text
   "The part of the mail that says what happened."
-  [{:keys [total failed thin version errors] :as result}]
+  [{:keys [total failed version errors] :as result}]
   (let [t #(tr [(keyword "image-descriptions-mail" (name %1))] %2)]
     (cond
       (seq errors) (str/join "\n\n" [(t :invalid [])
@@ -33,8 +33,7 @@
                       (cond-> [(if (zero? failed)
                                  (t :done-all [total version])
                                  (t :done-some [(- total failed) total version]))]
-                        (pos? failed) (conj (t :failed [failed]))
-                        (pos? thin) (conj (t :thin [thin])))))))
+                        (pos? failed) (conj (t :failed [failed])))))))
 
 (defn- message [{:keys [document-id book-type audience]} title result]
   (str/join "\n\n"

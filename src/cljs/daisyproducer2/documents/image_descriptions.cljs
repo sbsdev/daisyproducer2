@@ -1,5 +1,5 @@
 (ns daisyproducer2.documents.image-descriptions
-  (:require [daisyproducer2.ajax :refer [as-transit]]
+  (:require [ajax.core :as ajax]
             [daisyproducer2.auth :as auth]
             [daisyproducer2.i18n :refer [tr]]
             [daisyproducer2.notifications :as notifications]
@@ -14,13 +14,16 @@
             ;; drop the notification of the last start
             (update :errors dissoc :describe-images)
             (update :successes dissoc :describe-images))
-    :http-xhrio (as-transit
-                 {:method     :post
-                  :headers    (auth/auth-header db)
-                  :uri        (str "/api/documents/" document-id "/image-descriptions")
-                  :params     values
-                  :on-success [::queue-job-success document-id]
-                  :on-failure [::queue-job-failure document-id]})}))
+    ;; JSON, not transit: a changed <select> gives a string and the API
+    ;; only coerces strings to keywords for JSON
+    :http-xhrio {:method          :post
+                 :format          (ajax/json-request-format)
+                 :headers         (auth/auth-header db)
+                 :uri             (str "/api/documents/" document-id "/image-descriptions")
+                 :params          values
+                 :response-format (ajax/json-response-format {:keywords? true})
+                 :on-success      [::queue-job-success document-id]
+                 :on-failure      [::queue-job-failure document-id]}}))
 
 (rf/reg-event-db
  ::queue-job-success

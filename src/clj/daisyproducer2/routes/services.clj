@@ -515,7 +515,7 @@
 
     ["/image-descriptions"
      {:swagger {:tags ["Image Descriptions"]}
-      :post {:summary "Start a job that describes the images of a document that still have alt=\"Illustration\". The descriptions are stored in a new version. Jobs are queued and run one at a time. The user gets an email when the job is done."
+      :post {:summary "Start a job that describes the images of a document that have not been described yet (have alt=\"Illustration\"). The descriptions are stored in a new version. Jobs are queued and run one at a time. The user gets an email when the job is done."
              :middleware [wrap-restricted]
              :swagger {:security [{:apiAuth []}]}
              :parameters {:path {:id int?}

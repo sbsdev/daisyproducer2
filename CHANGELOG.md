@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The comment of a version with image descriptions shows the book type,
+  the target audience and whether there were character descriptions
+- Address the users with "du" and call the book types "Literarisch" and
+  "Sachlich"
+
+### Removed
+- The mail about the image descriptions no longer mentions images with
+  little surrounding text
+
+### Fixed
+- Starting the image descriptions no longer fails with "Bad Request"
+  after changing the book type or the target audience
+
 ## [0.9.42] - 2026-12-15
 
 ### Added
