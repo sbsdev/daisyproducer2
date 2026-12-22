@@ -1,4 +1,4 @@
-(defproject ch.sbs/daisyproducer2 "0.9.43"
+(defproject ch.sbs/daisyproducer2 "0.9.44-SNAPSHOT"
 
   :description "FIXME: write description"
   :url "https://github.com/sbsdev/daisyproducer2"
