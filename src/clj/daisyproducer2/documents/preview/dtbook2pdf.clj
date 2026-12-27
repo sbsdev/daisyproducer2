@@ -11,13 +11,13 @@
 
 (defn- prepare-xml
   "Given an `xml` filter the braille contraction hints, drop the
-  implicit headings and add image references. Store the updated xml in
-  `target`."
+  implicit headings, trim h2-h6 and add image references. Store the
+  updated xml in `target`."
   [xml target]
   (let [xslt [(xslt/compile-xslt (io/resource "xslt/filterBrlContractionhints.xsl"))
               (xslt/compile-xslt (io/resource "xslt/filter_implicit_headings.xsl"))
               (xslt/compile-xslt (io/resource "xslt/addImageRefs.xsl"))]]
-    (xslt/transform-to-file xslt (fs/file xml) (fs/file target))))
+    (xslt/transform-to-file xslt {:trim-headings true} (fs/file xml) (fs/file target))))
 
 (defn- compact?
   "Given an `xml` determine whether it should be rendered using

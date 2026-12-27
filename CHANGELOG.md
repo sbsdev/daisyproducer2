@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Trim leading and trailing whitespace from h2–h6 headings in large print (#141)
+
 ## [0.9.43] - 2026-12-22
 
 ### Changed
