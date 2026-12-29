@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Footnotes in a bridgehead no longer interrupt large print PDF
+  generation when they contain paragraph breaks (#145)
+
 ## [0.9.43] - 2026-12-22
 
 ### Changed
