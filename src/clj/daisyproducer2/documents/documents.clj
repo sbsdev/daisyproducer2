@@ -8,13 +8,36 @@
             [daisyproducer2.uuid :as uuid]
             [iapetos.collector.fn :as prometheus]))
 
+(def ^:private sort-columns
+  {"id"           "doc.id"
+   "-id"          "doc.id DESC"
+   "modified_at"  "doc.modified_at"
+   "-modified_at" "doc.modified_at DESC"
+   "title"        "doc.title"
+   "-title"       "doc.title DESC"
+   "author"       "doc.author"
+   "-author"      "doc.author DESC"})
+
+(defn document-order
+  "Return only known SQL fragments, or nil for an unsupported sort."
+  [sort]
+  (if (nil? sort)
+    "doc.state_id"
+    (let [fields (str/split sort #"," -1)
+          columns (mapv sort-columns fields)]
+      (when (every? some? columns)
+        ;; Break ties across pages without changing the default order.
+        (str/join ", " (cond-> columns
+                         (not-any? #{"id" "-id"} fields) (conj "doc.id")))))))
+
 (defn get-documents
-  [limit offset]
-  (db/get-documents {:limit limit :offset offset}))
+  [limit offset & [sort]]
+  (db/get-documents {:limit limit :offset offset :order-by (document-order sort)}))
 
 (defn find-documents
-  [limit offset search]
-  (db/find-documents {:limit limit :offset offset :search search}))
+  [limit offset search & [sort]]
+  (db/find-documents {:limit limit :offset offset :search search
+                      :order-by (document-order sort)}))
 
 (defn get-document
   [id]
