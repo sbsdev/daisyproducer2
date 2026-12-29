@@ -41,6 +41,7 @@
 (s/def ::grade (s/and int? #(<= 0 % 2)))
 (s/def ::type (s/and int? #(<= 0 % 5)))
 (s/def ::spelling (s/and int? #{0 1}))
+(s/def ::document-sort (s/and string? #(some? (documents/document-order %))))
 (s/def ::statistics-format #{"json" "csv"})
 (s/def ::braille (s/and string? validation/braille-valid?))
 (s/def ::hyphenation (s/and string? validation/hyphenation-valid?))
@@ -126,15 +127,17 @@
 
     [""
      {:get {:summary "Get all documents"
-            :description "Get all documents. Optionally limit the result set using a `search` term, a `limit` and an `offset`."
+            :description "Get all documents. Optionally filter by `search` and paginate with `limit` and `offset`.
+Sort by `id`, `modified_at`, `title` or `author`. Separate fields with commas and prefix a field with `-` for descending order, e.g. `sort=-modified_at,title`. Without `sort`, documents are ordered by state."
             :parameters {:query {(spec/opt :search) string?
+                                 (spec/opt :sort) ::document-sort
                                  (spec/opt :limit) int?
                                  (spec/opt :offset) int?}}
-            :handler (fn [{{{:keys [limit offset search]
+            :handler (fn [{{{:keys [limit offset search sort]
                              :or {limit default-limit offset 0}} :query} :parameters}]
                        (ok (if (blank? search)
-                             (documents/get-documents limit offset)
-                             (documents/find-documents limit offset (db/search-to-sql search)))))}
+                             (documents/get-documents limit offset sort)
+                             (documents/find-documents limit offset (db/search-to-sql search) sort))))}
 
       :post {:summary "Create a new document"
              :middleware [wrap-restricted]

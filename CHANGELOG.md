@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Sort `GET /api/documents` by `id`, `modified_at`, `title` or `author`.
+  For example, `?sort=-modified_at,title` lists the most recently modified
+  documents first and orders ties by title.
+
 ## [0.9.43] - 2026-12-22
 
 ### Changed

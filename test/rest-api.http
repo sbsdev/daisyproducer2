@@ -36,6 +36,15 @@ GET http://localhost:3000/api/documents
 # Get one document
 GET http://localhost:3000/api/documents?limit=1
 
+# Get the five most recently modified documents, newest id first for ties
+GET http://localhost:3000/api/documents?sort=-modified_at,-id&limit=5
+
+# Sort search results by author and title before pagination
+GET http://localhost:3000/api/documents?search=verona&sort=author,title&limit=10&offset=10
+
+# An unsupported sort field returns 400
+GET http://localhost:3000/api/documents?sort=state
+
 # Get a specific document
 GET http://localhost:3000/api/documents/644
 

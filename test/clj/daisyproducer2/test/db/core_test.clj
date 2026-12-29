@@ -5,6 +5,7 @@
    [clojure.test :refer :all]
    [next.jdbc :as jdbc]
    [daisyproducer2.config :refer [env]]
+   [daisyproducer2.documents.documents :as documents]
    [daisyproducer2.whitelists.hyphenation :as hyphenations]
    [daisyproducer2.words.global :as global]
    [daisyproducer2.words.statistics :as statistics]
@@ -23,6 +24,21 @@
   (jdbc/with-transaction [t-conn *db* {:rollback-only true}]
     (is (= 1 (count (db/find-global-words t-conn {:limit 1 :offset 0 :search "hausboot"} {}))))
     #_(is (= 2 (count (db/get-confirmable-words t-conn {:limit 2 :offset 0} {}))))))
+
+(deftest ^:database test-document-sort-before-pagination
+  (jdbc/with-transaction [t-conn *db* {:rollback-only true}]
+    (let [title (str (random-uuid))
+          insert (fn [author]
+                   (db/get-generated-key
+                    (db/insert-document t-conn {:title title :author author :publisher "Test"
+                                                :date "2026-01-01" :language "de"
+                                                :identifier (str (random-uuid))})))
+          a (insert "Zora")
+          b (insert "Ada")
+          c (insert "Ada")]
+      (binding [*db* t-conn]
+        (is (= [b c a] (mapv :id (documents/find-documents 3 0 title "author"))))
+        (is (= [b a] (mapv :id (documents/find-documents 2 1 title "author,-id"))))))))
 
 (deftest ^:database test-confirmable
   (jdbc/with-transaction [t-conn *db* {:rollback-only true}]
