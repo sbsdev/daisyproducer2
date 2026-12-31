@@ -1,5 +1,6 @@
 (ns daisyproducer2.whitelists.tables
-  (:require [clojure.java.io :as io]
+  (:require [babashka.fs :as fs]
+            [clojure.java.io :as io]
             [clojure.string :as str]
             [clojure.tools.logging :as log]
             [daisyproducer2.config :refer [env]]
@@ -224,6 +225,14 @@
     (write-local-table document 2 {} (filter is-plain? contracted-words))
     (write-local-table document 2 {:name? true} (filter words/is-name? contracted-words))
     (write-local-table document 2 {:place? true} (filter words/is-place? contracted-words))))
+
+(defn delete-local-tables [{:keys [identifier] :as document}]
+  ;; Without an identifier table-filename would select the global tables.
+  (when (and (not (str/blank? identifier))
+             (not (re-find #"[/\\]" identifier))
+             (not (str/blank? (str (env :tables-dir)))))
+    (doseq [[grade opts] [[1 {}] [2 {}] [2 {:name? true}] [2 {:place? true}]]]
+      (fs/delete-if-exists (table-filename grade document opts)))))
 
 (defn write-global-tables []
   (write-global-table 1 {} (db/get-global-words-with-braille {:braille "uncontracted"}))

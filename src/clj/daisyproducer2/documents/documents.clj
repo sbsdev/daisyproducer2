@@ -6,6 +6,7 @@
             [daisyproducer2.db.core :as db]
             [daisyproducer2.metrics :as metrics]
             [daisyproducer2.uuid :as uuid]
+            [daisyproducer2.whitelists.tables :as tables]
             [iapetos.collector.fn :as prometheus]))
 
 (defn get-documents
@@ -57,12 +58,15 @@
   "Delete a document given an `id`. Return the number of rows affected."
   [id]
   (let [path (document-path id)
+        document (get-document id)
         deletions (db/delete-document {:id id})]
     ;; remove all versions and images in the file system
     (when-not (fs/delete-tree path)
       ;; if a path does not exist we simply log that fact, but do not
       ;; raise an exception
       (log/errorf "Attempting to delete non-existing document path %s" path))
+    (when (pos? deletions)
+      (tables/delete-local-tables document))
     deletions))
 
 (prometheus/instrument! metrics/registry #'get-documents)
